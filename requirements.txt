@@ -1,0 +1,7 @@
+# Hugging Face Spaces / Gradio CPU demo (no model weights or vector database).
+# The original FastAPI/Docker dependencies are in requirements-backend.txt.
+gradio==6.33.1
+anthropic==0.40.0
+httpx==0.28.1
+python-dotenv==1.0.1
+jsonschema>=4.23,<5

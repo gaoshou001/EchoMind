@@ -1,0 +1,97 @@
+# Paid full Python stack + original Vue frontend. Review prices before deploying.
+services:
+  - type: keyvalue
+    name: echomind-redis
+    region: singapore
+    plan: 256mb
+    ipAllowList: []
+    maxmemoryPolicy: noeviction
+    persistenceMode: journal-snapshot
+
+  - type: pserv
+    name: echomind-chroma
+    runtime: image
+    image:
+      url: docker.io/chromadb/chroma:0.5.23
+    region: singapore
+    plan: 0.5c-512mb
+    envVars:
+      - key: IS_PERSISTENT
+        value: "TRUE"
+      - key: PERSIST_DIRECTORY
+        value: /chroma/chroma
+      - key: ANONYMIZED_TELEMETRY
+        value: "FALSE"
+    disk:
+      name: chroma-data
+      mountPath: /chroma/chroma
+      sizeGB: 1
+
+  - type: web
+    name: echomind-api
+    runtime: docker
+    repo: https://github.com/gaoshou001/EchoMind
+    branch: main
+    region: singapore
+    plan: 0.5c-512mb
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    disk:
+      name: evaluation-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: ECHOMIND_ENV
+        value: production
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ANTHROPIC_MODEL
+        sync: false
+      - key: ANTHROPIC_BASE_URL
+        value: https://api.deepseek.com/anthropic
+      - key: ECHOMIND_ADMIN_TOKEN
+        generateValue: true
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: echomind-redis
+          property: connectionString
+      - key: CHROMA_HOST
+        fromService:
+          type: pserv
+          name: echomind-chroma
+          property: host
+      - key: CHROMA_PORT
+        value: "8000"
+      - key: EVAL_BASELINE_PATH
+        value: /var/data/eval/baseline.json
+      - key: ECHOMIND_SKILLS_DIR
+        value: /app/skills
+      - key: INTENT_EMBEDDING_ENABLED
+        value: "true"
+      - key: INTENT_EMBEDDING_PROVIDER
+        value: local
+      - key: TOKENIZERS_PARALLELISM
+        value: "false"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: ANONYMIZED_TELEMETRY
+        value: "FALSE"
+
+  - type: web
+    name: echomind-frontend
+    runtime: static
+    repo: https://github.com/gaoshou001/EchoMindFrontend
+    branch: main
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_DEFAULT_BACKEND
+        value: python
+      - key: VITE_PYTHON_API_URL
+        fromService:
+          type: web
+          name: echomind-api
+          envVarKey: RENDER_EXTERNAL_URL

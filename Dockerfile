@@ -78,3 +78,13 @@ RUN mkdir -p /app/data/chroma /app/logs /app/config /app/tests && \
 EXPOSE 8000
 
 CMD ["python", "-m", "uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+
+# Render uses the final stage. Initialize the mounted disk, then drop privileges.
+# Local Compose continues to select the production stage explicitly.
+FROM production AS render
+USER root
+ENV HOME=/home/echomind
+EXPOSE 10000
+HEALTHCHECK --interval=30s --timeout=10s --start-period=240s --retries=3 \
+    CMD python -c "import os,urllib.request; urllib.request.urlopen('http://127.0.0.1:'+os.environ.get('PORT','10000')+'/health',timeout=5).read()"
+CMD ["python", "scripts/render_start.py"]

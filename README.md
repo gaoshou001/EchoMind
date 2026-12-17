@@ -13,6 +13,10 @@ short_description: 低资源 CPU 友好的客服 Agent/RAG 演示
 
 # EchoMind
 
+## 原 Vue 页面公网演示
+
+保留完整 Python 后端和原 Vue 前端的 Render 部署方案见 [Render 部署说明](RENDER_DEPLOYMENT.md)。仓库根目录 `render.yaml` 可创建 Vue 静态站点、FastAPI API、私网 Redis 兼容存储和持久化 ChromaDB。此方案使用付费算力，与下面的轻量 Gradio 演示入口独立。
+
 ## Hugging Face Spaces 演示
 
 本仓库可作为 Gradio Space 启动，使用远程 Anthropic Messages 兼容模型与 BM25 关键词检索。演示不会加载模型权重、Redis 或 ChromaDB；上传文档只用于当前会话，Gradio 临时缓存每小时清理。配置与部署步骤见 [Hugging Face Spaces 部署说明](HF_SPACES_DEPLOYMENT.md)。

@@ -1,0 +1,45 @@
+# Free compute only; model API, bandwidth and build overages are separate.
+# Select this path explicitly in New > Blueprint. render.yaml is the PAID stack.
+services:
+  - type: web
+    name: echomind-demo-api
+    runtime: docker
+    repo: https://github.com/gaoshou001/EchoMind
+    branch: main
+    region: singapore
+    plan: free
+    dockerfilePath: ./Dockerfile.free
+    healthCheckPath: /health
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ANTHROPIC_MODEL
+        value: deepseek-flash
+      - key: ANTHROPIC_BASE_URL
+        value: https://api.deepseek.com/anthropic
+      - key: DEMO_LLM_TIMEOUT_S
+        value: "40"
+      - key: DEMO_MAX_TURNS_PER_HOUR
+        value: "30"
+      - key: DEMO_MAX_TURNS_PER_SESSION
+        value: "8"
+
+  - type: web
+    name: echomind-demo-frontend
+    runtime: static
+    repo: https://github.com/gaoshou001/EchoMindFrontend
+    branch: main
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: VITE_DEFAULT_BACKEND
+        value: python
+      - key: VITE_DEMO_MODE
+        value: "true"
+      - key: VITE_PYTHON_API_URL
+        fromService:
+          type: web
+          name: echomind-demo-api
+          envVarKey: RENDER_EXTERNAL_URL

@@ -1,0 +1,14 @@
+FROM python:3.12-slim
+WORKDIR /app
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1 HOST=0.0.0.0 PORT=10000
+COPY requirements-free.txt .
+RUN pip install -r requirements-free.txt && useradd -m -u 1000 echomind
+COPY free_demo ./free_demo
+COPY spaces_demo ./spaces_demo
+COPY agents ./agents
+COPY core ./core
+COPY skills ./skills
+COPY demo_knowledge ./demo_knowledge
+USER echomind
+EXPOSE 10000
+CMD ["python", "-m", "free_demo.api"]

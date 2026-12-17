@@ -1,0 +1,7 @@
+# Original Vue demo API. No Gradio, Redis, Chroma or embedding weights.
+fastapi==0.115.5
+uvicorn==0.32.1
+pydantic==2.12.5
+anthropic==0.40.0
+httpx==0.28.1
+jsonschema>=4.23,<5

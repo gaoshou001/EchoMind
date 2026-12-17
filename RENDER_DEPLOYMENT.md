@@ -1,5 +1,7 @@
 # Render 部署：原 Vue 页面 + 完整 Python Agent/RAG
 
+如果需要免费托管原 Vue 演示，请改用 [`render-free.yaml`](render-free.yaml)，步骤见 [免费部署说明](RENDER_FREE_DEPLOYMENT.md)。下文的 `render.yaml` 会创建付费服务。
+
 此方案部署原 `EchoMindFrontend` Vue 页面和 `api.main:app` FastAPI 后端，保留 Redis 会话记忆、ChromaDB 知识库与长期记忆、Skills、MCP、监控和评测接口。模型通过 API 调用，不部署本地大语言模型。Chroma 的小型 ONNX 文本向量模型仍在 API 容器内运行，与原版一致。
 
 ## 资源和费用

@@ -15,6 +15,8 @@ short_description: 低资源 CPU 友好的客服 Agent/RAG 演示
 
 ## 原 Vue 页面公网演示
 
+**免费托管演示：** 选择 [`render-free.yaml`](render-free.yaml)，只创建免费 API 和原 Vue 静态站点；真实模型对话、预置知识检索与 Skills 可用。具体点击步骤见 [免费部署说明](RENDER_FREE_DEPLOYMENT.md)。模型 API 费用另计，演示会话不持久保存。
+
 保留完整 Python 后端和原 Vue 前端的 Render 部署方案见 [Render 部署说明](RENDER_DEPLOYMENT.md)。仓库根目录 `render.yaml` 可创建 Vue 静态站点、FastAPI API、私网 Redis 兼容存储和持久化 ChromaDB。此方案使用付费算力，与下面的轻量 Gradio 演示入口独立。
 
 ## Hugging Face Spaces 演示

@@ -92,7 +92,7 @@ class Settings:
 
     def validate(self) -> None:
         if not self.api_key or self.api_key.lower() in {"xxx", "your_api_key", "your-api-key"}:
-            raise DemoError("尚未配置模型 Key：请在 Space 的 Secrets 中设置 ANTHROPIC_API_KEY；本地可填写 .env.spaces。也可以先使用“仅检索”模式。")
+            raise DemoError("尚未配置模型 Key：请由管理员在托管平台的环境变量或 Secrets 中设置 ANTHROPIC_API_KEY。知识检索无需 Key。")
         parsed = urlsplit(self.base_url or "https://api.anthropic.com")
         if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password or parsed.query or parsed.fragment:
             raise DemoError("ANTHROPIC_BASE_URL 必须是无账号、密码和查询参数的 HTTPS API 地址。")
